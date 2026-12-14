@@ -1,0 +1,16 @@
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM node:12.21.0-stretch
+        WORKDIR /app
+        COPY package*.json ./
+        RUN npm ci
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    command: npm run start

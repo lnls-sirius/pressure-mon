@@ -13,3 +13,12 @@ Prefer using docker to build. Tested with:
 ...
 ```
 
+## Development server 
+
+You can start a development server from a container with the following command:
+
+```
+docker compose -f docker-compose.dev.yml up --build
+```
+
+The development server will be available at http://localhost:3000. The server will automatically reload if you make changes to the code.
